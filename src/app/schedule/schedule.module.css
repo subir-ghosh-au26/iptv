@@ -1,0 +1,210 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  height: 40px;
+}
+
+.searchBox input {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  width: 150px;
+}
+
+/* Schedule Wrapper */
+.scheduleWrapper {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeHeader {
+  display: flex;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.channelHeaderCol {
+  width: 200px;
+  flex-shrink: 0;
+  padding: 12px var(--space-md);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+}
+
+.timeSlots {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.timeSlots::-webkit-scrollbar {
+  display: none;
+}
+
+.timeSlot {
+  width: 120px; /* 30 mins = 120px */
+  flex-shrink: 0;
+  padding: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-right: 1px solid rgba(255, 255, 255, 0.03);
+  text-align: center;
+}
+
+/* Grid Body */
+.gridBody {
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+.channelRow {
+  display: flex;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.channelCol {
+  width: 200px;
+  flex-shrink: 0;
+  padding: 12px var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  border-right: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  text-decoration: none;
+  transition: background var(--transition-fast);
+  z-index: 2;
+}
+
+.channelCol:hover {
+  background: var(--bg-card-hover);
+}
+
+.miniLogo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: var(--bg-tertiary);
+}
+
+.logoPlaceholder {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+
+.chName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.programRow {
+  display: flex;
+  background: var(--bg-primary);
+}
+
+.programCell {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  position: relative;
+  transition: background var(--transition-fast);
+}
+
+.programCell:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.isLive {
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.progTitle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.isLive .progTitle {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.liveProgress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--accent-gradient-h);
+}
+
+.spin {
+  animation: spin 2s linear infinite;
+  color: var(--accent-primary);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 768px) {
+  .channelHeaderCol, .channelCol {
+    width: 120px;
+  }
+}

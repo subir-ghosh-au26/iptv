@@ -1,0 +1,196 @@
+.backBtn {
+  margin-bottom: var(--space-md);
+}
+
+.playerContainer {
+  margin-bottom: var(--space-lg);
+}
+
+/* Info Bar */
+.infoBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.infoLeft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.channelLogo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  padding: 4px;
+}
+
+.channelName {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.channelMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
+}
+
+.catBadge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cat-color);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--cat-color) 12%, transparent);
+}
+
+.network {
+  opacity: 0.6;
+}
+
+.infoRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Stream Selector */
+.streamSelector {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.streamLabel {
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.streamBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.streamBtn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.streamActive {
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  color: var(--accent-primary) !important;
+}
+
+/* EPG Card */
+.epgCard {
+  padding: var(--space-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.epgTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.epgProgram {
+  margin-bottom: var(--space-sm);
+}
+
+.epgName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.epgProgress {
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.epgProgressBar {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+.epgUpNext {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+}
+
+.epgUpNextLabel {
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.epgUpNextItem {
+  padding: 3px 10px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+
+.relatedSection {
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 768px) {
+  .infoBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .infoRight {
+    width: 100%;
+  }
+
+  .infoRight .btn {
+    flex: 1;
+  }
+}

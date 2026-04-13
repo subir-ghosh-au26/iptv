@@ -1,0 +1,228 @@
+.container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+/* Overlay (loading / error) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10;
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--accent-primary);
+}
+
+.loadingText {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.errorIcon {
+  color: var(--live-red);
+}
+
+.errorText {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  text-align: center;
+  max-width: 300px;
+}
+
+/* Controls */
+.controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  padding: var(--space-xl) var(--space-md) var(--space-md);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: all var(--transition-base);
+  z-index: 5;
+}
+
+.controls.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.titleBar {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: var(--space-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.controlBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controlLeft,
+.controlRight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.controlBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.controlBtn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Volume */
+.volumeGroup {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.volumeSlider {
+  width: 70px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity var(--transition-base), width var(--transition-base);
+  width: 0;
+}
+
+.volumeGroup:hover .volumeSlider {
+  opacity: 1;
+  width: 70px;
+}
+
+.volumeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+}
+
+/* Live tag */
+.liveTag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--live-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: var(--space-sm);
+}
+
+/* Quality Menu */
+.qualityWrapper {
+  position: relative;
+}
+
+.qualityMenu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: var(--bg-glass-heavy);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-xs);
+  min-width: 100px;
+  animation: scaleIn 0.15s ease;
+}
+
+.qualityItem {
+  display: block;
+  width: 100%;
+  padding: 6px 12px;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.qualityItem:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.qualityActive {
+  color: var(--accent-primary) !important;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .container {
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .volumeSlider {
+    display: none;
+  }
+
+  .controlBtn {
+    width: 32px;
+    height: 32px;
+  }
+}

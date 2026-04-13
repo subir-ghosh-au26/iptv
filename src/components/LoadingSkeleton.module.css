@@ -1,0 +1,40 @@
+.card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+
+.thumbnail {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.info {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  height: 14px;
+  width: 75%;
+}
+
+.meta {
+  height: 10px;
+  width: 50%;
+}
+
+.player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.playerInner {
+  width: 100%;
+  height: 100%;
+}
